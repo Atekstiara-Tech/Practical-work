@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Contact Form</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            /* Background similar to the video: Dark gradient with a hint of red */
+            background: radial-gradient(circle at center, #1a0505 0%, #050505 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated background glow */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: #ff0000;
+            filter: blur(150px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.15;
+            animation: move 10s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-100px, -100px); }
+            to { transform: translate(100px, 100px); }
+        }
+
+        /* Form Container */
+        .form-template {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .field {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Input Styling */
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            background: rgba(0, 0, 0, 0.3);
+            border: none;
+            border-bottom: 2px solid #333;
+            padding: 12px 5px;
+            color: #fff;
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        /* The "Glow" effect on focus */
+        input:focus, textarea:focus {
+            border-bottom: 2px solid #ff0000;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.2);
+        }
+
+        /* Query Type Section */
+        .query-title {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            flex: 1;
+            cursor: pointer;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            text-align: center;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .option:hover {
+            background: rgba(255, 0, 0, 0.1);
+            border-color: #ff0000;
+        }
+
+        .option input {
+            accent-color: #ff0000;
+        }
+
+        /* Consent Checkbox */
+        .consent-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .consent-row input {
+            width: 18px;
+            height: 18px;
+            accent-color: #ff0000;
+        }
+
+        /* Submit Button */
+        button {
+            width: 100%;
+            padding: 16px;
+            background: #ff0000;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+        }
+
+        button:hover {
+            background: #cc0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.7);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Success Message */
+        #statusMessage {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .row { flex-direction: column; gap: 0; }
+            .form-template { padding: 20px; margin: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-template">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+        <!-- Name -->
+        <div class="row">
+            <div class="field">
+                <label>First Name</label>
+                <input type="text" id="firstName" placeholder="Atek's Tiara" required>
+            </div>
+            <div class="field">
+                <label>Last Name</label>
+                <input type="text" id="lastName" placeholder="Malik's" required>
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="atek'stiti@gmaile.com" required>
+        </div>
+
+        <!-- Query Type -->
+        <p class="query-title">Select Query Type</p>
+        <div class="options">
+            <label class="option">
+                <input type="radio" name="query" value="general" required> General
+            </label>
+            <label class="option">
+                <input type="radio" name="query" value="support"> Support
+            </label>
+        </div>
+
+        <!-- Message -->
+        <div class="field">
+            <label>Message</label>
+            <textarea id="message" placeholder="How can we help?" required></textarea>
+        </div>
+
+        <!-- Consent -->
+        <div class="consent-row">
+            <input type="checkbox" id="consent" required>
+            <label for="consent" style="margin:0; text-transform: none; color: #ccc;">I consent to being contacted by the team</label>
+        </div>
+
+        <button type="submit" id="submitBtn">Send Message</button>
+    </form>
+
+    <div id="statusMessage"></div>
+</div>
+
+<script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        
+        const btn = document.getElementById("submitBtn");
+        const status = document.getElementById("statusMessage");
+
+        // Simulate a loading state
+        btn.innerText = "SENDING...";
+        btn.style.opacity = "0.7";
+
+        setTimeout(() => {
+            btn.innerText = "SEND MESSAGE";
+            btn.style.opacity = "1";
+            
+            // Show success message
+            status.style.display = "block";
+            status.style.color = "#00ff88";
+            status.innerText = "✓ Message sent successfully!";
+            
+            // Reset form
+            document.getElementById("contactForm").reset();
+            
+            // Hide message after 3 seconds
+            setTimeout(() => { status.style.display = "none"; }, 3000);
+        }, 1500);
+    });
+</script>
+
+</body>
+</html>
